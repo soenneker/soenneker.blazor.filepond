@@ -45,7 +45,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.144" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.145" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4229" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1861" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1016" />
@@ -61,6 +61,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.9" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.86" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.87" PrivateAssets="all" />
     </ItemGroup>
 </Project>
