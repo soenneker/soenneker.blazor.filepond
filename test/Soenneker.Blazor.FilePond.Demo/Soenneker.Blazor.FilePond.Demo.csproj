@@ -21,11 +21,11 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Soenneker.Serilog.Sinks.Browser.Blazor" Version="11.0.472" />
-        <PackageReference Include="Soenneker.Quark.Gen.Tailwind" Version="11.0.388">
+        <PackageReference Include="Soenneker.Quark.Gen.Tailwind" Version="11.0.390">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Soenneker.Quark.Suite" Version="11.0.1846" />
+        <PackageReference Include="Soenneker.Quark.Suite" Version="11.0.1847" />
     </ItemGroup>
 
     <ItemGroup>
