@@ -45,7 +45,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.159" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.160" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4266" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1933" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1022" />
