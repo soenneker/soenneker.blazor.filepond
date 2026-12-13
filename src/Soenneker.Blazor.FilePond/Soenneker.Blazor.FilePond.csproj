@@ -45,11 +45,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.162" />
-        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4270" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1945" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.163" />
+        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4271" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1946" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1024" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.177" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.179" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.FilePond.Tests" />
