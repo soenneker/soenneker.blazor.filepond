@@ -49,7 +49,7 @@
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4271" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1946" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1024" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.179" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.180" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.FilePond.Tests" />
