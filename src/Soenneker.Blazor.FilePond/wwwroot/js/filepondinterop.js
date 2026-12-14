@@ -1,7 +1,7 @@
 const ponds = {};
 const fpOptions = {};
 const deletedFlags = {};
-const serverProcesses = {};
+const serverProcesses = Object.create(null);
 const pondMutationObservers = {};
 let fileSizeObservers;
 
@@ -189,9 +189,9 @@ export function destroy(elementId) {
             delete pondMutationObservers[elementId];
         }
 
-        Object.keys(serverProcesses)
-            .filter(processId => serverProcesses[processId]?.elementId === elementId)
-            .forEach(processId => delete serverProcesses[processId]);
+        for (const processId in serverProcesses) {
+            if (serverProcesses[processId]?.elementId === elementId) delete serverProcesses[processId];
+        }
 }
 export function createBlazorServerProcessHandler(elementId, dotNetCallback) {
         return (fieldName, file, metadata, load, error, progress, abort) => {

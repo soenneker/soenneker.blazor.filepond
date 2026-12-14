@@ -13,7 +13,6 @@ using Soenneker.Blazor.FilePond.Dtos;
 using Soenneker.Blazor.FilePond.Options;
 using Soenneker.Utils.Json;
 using System.IO;
-using System.Linq;
 using System.Threading;
 using Soenneker.Asyncs.Initializers;
 using Soenneker.Blazor.Utils.ModuleImport.Abstract;
@@ -38,8 +37,8 @@ public sealed class FilePondInterop : IFilePondInterop
 
 
     private readonly ILogger<FilePondInterop> _logger;
-    private readonly List<FilePondPluginType> _enabledPlugins = [];
-    private readonly List<string> _enabledOtherPlugins = [];
+    private readonly HashSet<FilePondPluginType> _enabledPlugins = [];
+    private readonly HashSet<string> _enabledOtherPlugins = [];
     private readonly IResourceLoader _resourceLoader;
     private readonly IModuleImportUtil _moduleImportUtil;
     private readonly ConcurrentDictionary<string, ServerProcessRegistration> _serverProcessRegistrations = new();
@@ -337,6 +336,21 @@ public sealed class FilePondInterop : IFilePondInterop
             await InvokeVoidAsync("createObserver", linked, elementId);
     }
 
+    private static List<T>? TakeNew<T>(List<T> requested, HashSet<T> enabled)
+    {
+        List<T>? added = null;
+        lock (enabled)
+        {
+            foreach (T item in requested)
+            {
+                if (enabled.Add(item))
+                    (added ??= []).Add(item);
+            }
+        }
+
+        return added;
+    }
+
     public async ValueTask EnablePlugins(bool useCdn, List<FilePondPluginType> filePondPluginTypes, CancellationToken cancellationToken = default)
     {
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
@@ -345,9 +359,13 @@ public sealed class FilePondInterop : IFilePondInterop
         {
             await _interopInitializer.Init(linked);
 
-            List<FilePondPluginType> resultList = filePondPluginTypes.Except(_enabledPlugins).ToList();
+            List<FilePondPluginType>? resultList = TakeNew(filePondPluginTypes, _enabledPlugins);
 
-            _enabledPlugins.AddRange(resultList);
+            if (resultList is null)
+            {
+                await _scriptInitializer.Init(useCdn, linked);
+                return;
+            }
 
             foreach (FilePondPluginType plugin in resultList)
             {
@@ -365,11 +383,8 @@ public sealed class FilePondInterop : IFilePondInterop
             // FilePond.js is added after the plugins in all the examples...
             await _scriptInitializer.Init(useCdn, linked);
 
-            if (resultList.Count > 0)
-            {
-                List<string> strings = resultList.Select(c => c.Name.ToString()).ToList();
-                await InvokeVoidAsync("enablePlugins", linked, strings);
-            }
+            List<string> strings = resultList.ConvertAll(static plugin => plugin.Name.ToString());
+            await InvokeVoidAsync("enablePlugins", linked, strings);
         }
     }
 
@@ -381,13 +396,11 @@ public sealed class FilePondInterop : IFilePondInterop
         {
             await _interopInitializer.Init(linked);
 
-            List<string> resultList = filePondOtherPlugins.Except(_enabledOtherPlugins).ToList();
-
-            _enabledOtherPlugins.AddRange(resultList);
+            List<string>? resultList = TakeNew(filePondOtherPlugins, _enabledOtherPlugins);
 
             await _scriptInitializer.Init(useCdn, linked);
 
-            if (resultList.Count > 0)
+            if (resultList is not null)
             {
                 await InvokeVoidAsync("enableOtherPlugins", linked, resultList);
             }
@@ -486,7 +499,7 @@ public sealed class FilePondInterop : IFilePondInterop
             return new List<Stream>();
 
         // Use the new GetStreamsForFiles method to avoid concurrency issues
-        List<string> fileIds = files.Select(f => f.Id).ToList();
+        List<string> fileIds = files.ConvertAll(static f => f.Id);
         return await GetStreamsForFiles(elementId, fileIds, maxAllowedSize, cancellationToken);
     }
 
@@ -619,12 +632,12 @@ public sealed class FilePondInterop : IFilePondInterop
     {
         _serverProcessRegistrations.TryRemove(elementId, out _);
 
-        foreach (KeyValuePair<string, ServerProcessContext> kvp in _activeServerProcesses.Where(kvp => kvp.Value.ElementId == elementId).ToList())
+        foreach (KeyValuePair<string, ServerProcessContext> kvp in _activeServerProcesses)
         {
-            if (_activeServerProcesses.TryRemove(kvp.Key, out ServerProcessContext? context))
+            if (kvp.Value.ElementId == elementId && _activeServerProcesses.TryRemove(kvp))
             {
-                context.CancellationTokenSource.Cancel();
-                context.CancellationTokenSource.Dispose();
+                kvp.Value.CancellationTokenSource.Cancel();
+                kvp.Value.CancellationTokenSource.Dispose();
             }
         }
     }

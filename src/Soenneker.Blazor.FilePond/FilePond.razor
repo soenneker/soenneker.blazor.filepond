@@ -608,7 +608,7 @@
         if (files is null || files.Count == 0)
             return new List<Stream>();
 
-        List<string> fileIds = files.Select(f => f.Id).ToList();
+        List<string> fileIds = files.ConvertAll(static f => f.Id);
         return await GetStreamsForFiles(fileIds, maxAllowedSize, cancellationToken);
     }
 
@@ -832,8 +832,8 @@
         {
             await AddEventListener<string>(GetJsEventName(nameof(OnUpdateFiles)), async str =>
                 {
-                    using JsonDocument jsonDocument = JsonDocument.Parse(str);
-                    List<FilePondFileItem> files = jsonDocument.RootElement.EnumerateArray().Select(item => item.Deserialize(LibraryJsonContext.Get<FilePondFileItem>())!).ToList();
+                    List<FilePondFileItem> files = JsonSerializer.Deserialize(str, LibraryJsonContext.Get<List<FilePondFileItem>>())
+                        ?? throw new JsonException("Expected a file list.");
                     await OnUpdateFiles.InvokeAsync(files);
                 }, cancellationToken)
                 ;
@@ -856,7 +856,7 @@
             await AddEventListener<string>(GetJsEventName(nameof(OnReorderFiles)), async str =>
                 {
                     using JsonDocument jsonDocument = JsonDocument.Parse(str);
-                    (List<FilePondFileItem>, int, int) parameters = (jsonDocument.RootElement[0].EnumerateArray().Select(item => item.Deserialize(LibraryJsonContext.Get<FilePondFileItem>())!).ToList(), jsonDocument.RootElement[1].GetInt32(), jsonDocument.RootElement[2].GetInt32());
+                    (List<FilePondFileItem>, int, int) parameters = (jsonDocument.RootElement[0].Deserialize(LibraryJsonContext.Get<List<FilePondFileItem>>()) ?? throw new JsonException("Expected a file list."), jsonDocument.RootElement[1].GetInt32(), jsonDocument.RootElement[2].GetInt32());
 
                     await OnReorderFiles.InvokeAsync(parameters);
                 }, cancellationToken)
