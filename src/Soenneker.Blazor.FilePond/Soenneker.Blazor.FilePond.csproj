@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.164" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.165" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4278" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1961" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1025" />
@@ -59,9 +59,9 @@
         <InternalsVisibleTo Include="Soenneker.Blazor.FilePond.TrimSmoke" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.17" />
+        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.18" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.158" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.159" PrivateAssets="all" />
     </ItemGroup>
 </Project>
