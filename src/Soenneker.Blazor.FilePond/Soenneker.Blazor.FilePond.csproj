@@ -51,7 +51,7 @@
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1970" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1026" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.193" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2866" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2867" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.FilePond.Tests" />
@@ -63,6 +63,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.19" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.169" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.170" PrivateAssets="all" />
     </ItemGroup>
 </Project>
