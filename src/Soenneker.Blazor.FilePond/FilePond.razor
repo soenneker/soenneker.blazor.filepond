@@ -440,7 +440,7 @@
     public async ValueTask<FilePondFileItem?> GetFile(bool forceInterop = false, CancellationToken cancellationToken = default)
     {
         if (!forceInterop)
-            return Files.FirstOrDefault();
+            return Files.Count == 0 ? null : Files[0];
 
         CancellationToken linked = CancellationToken.Link(cancellationToken, out CancellationTokenSource? cts);
 
@@ -467,7 +467,15 @@
     public async ValueTask<FilePondFileItem?> GetFile(string fileId, bool forceInterop = false, CancellationToken cancellationToken = default)
     {
         if (!forceInterop)
-            return Files.FirstOrDefault(c => c.Id == fileId);
+        {
+            foreach (FilePondFileItem file in Files)
+            {
+                if (file.Id == fileId)
+                    return file;
+            }
+
+            return null;
+        }
 
         CancellationToken linked = CancellationToken.Link(cancellationToken, out CancellationTokenSource? cts);
 
@@ -719,11 +727,8 @@
 
                 if (OnAddFile.HasDelegate)
                 {
-                    if (file.Filename != null && _silentAddFiles.Contains(file.Filename))
-                    {
-                        _silentAddFiles.Remove(file.Filename);
+                    if (file.Filename != null && _silentAddFiles.Remove(file.Filename))
                         return;
-                    }
 
                     await OnAddFile.InvokeAsync((error, file));
                 }
