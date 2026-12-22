@@ -426,7 +426,9 @@ public sealed class FilePondInterop : IFilePondInterop
 
         using (source)
         {
-            string identifier = functionName.Replace("FilePondInterop.", "");
+            string identifier = functionName is "addEventListener" or "FilePondInterop.addEventListener"
+                ? "addEventListener"
+                : functionName.Replace("FilePondInterop.", "");
             await InvokeVoidAsync(identifier, linked, elementId, eventName, dotNetCallback);
         }
     }
