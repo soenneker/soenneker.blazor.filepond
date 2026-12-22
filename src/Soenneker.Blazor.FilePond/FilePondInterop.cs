@@ -30,14 +30,10 @@ namespace Soenneker.Blazor.FilePond;
 /// <inheritdoc cref="IFilePondInterop"/>
 public sealed class FilePondInterop : IFilePondInterop
 {
-    private static readonly object _true = true;
-    private static readonly object _false = false;
     private static readonly object _nullJson = JsonElement.Parse("null"u8);
     private readonly JsonSerializerOptions _jsonOptions;
 
     private JsonTypeInfo<T> GetJsonTypeInfo<T>() => (JsonTypeInfo<T>)_jsonOptions.GetTypeInfo(typeof(T));
-
-
 
     private readonly ILogger<FilePondInterop> _logger;
     private readonly HashSet<FilePondPluginType> _enabledPlugins = [];
@@ -138,12 +134,12 @@ public sealed class FilePondInterop : IFilePondInterop
 
             object? dotNetReference = useBlazorServerProcess ? GetOrCreateDotNetReference() : null;
 
-            await InvokeVoidAsync("create", linked, elementId, json, dotNetReference, useBlazorServerProcess ? _true : _false);
+            await InvokeVoidAsync("create", linked, elementId, json, dotNetReference, useBlazorServerProcess);
 
             // Handle global ShowFileSize option
             if (options is {ShowFileSize: false})
             {
-                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, _false);
+                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, false);
             }
         }
     }
@@ -157,9 +153,9 @@ public sealed class FilePondInterop : IFilePondInterop
         {
             object? dotNetReference = useBlazorServerProcess ? GetOrCreateDotNetReference() : null;
 
-            await InvokeVoidAsync("setOptions", linked, elementId, json, dotNetReference, useBlazorServerProcess ? _true : _false);
+            await InvokeVoidAsync("setOptions", linked, elementId, json, dotNetReference, useBlazorServerProcess);
 
-            await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, options.ShowFileSize ? _true : _false);
+            await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, options.ShowFileSize);
         }
     }
 
@@ -174,7 +170,7 @@ public sealed class FilePondInterop : IFilePondInterop
 
             if (options is {ShowFileSize: false})
             {
-                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, _false);
+                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, false);
             }
         }
     }
@@ -190,7 +186,7 @@ public sealed class FilePondInterop : IFilePondInterop
 
             if (options is {ShowFileSize: false})
             {
-                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, _false);
+                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, false);
             }
         }
     }
@@ -206,7 +202,7 @@ public sealed class FilePondInterop : IFilePondInterop
 
             if (options is {ShowFileSize: false})
             {
-                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, _false);
+                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, false);
             }
         }
     }
@@ -222,7 +218,7 @@ public sealed class FilePondInterop : IFilePondInterop
 
             if (options is {ShowFileSize: false})
             {
-                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, _false);
+                await InvokeVoidAsync("setFileSizeVisibility", linked, elementId, false);
             }
         }
     }
@@ -575,7 +571,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("setValidationState", linked, elementId, isValid ? _true : _false, errorMessage);
+            await InvokeVoidAsync("setValidationState", linked, elementId, isValid, errorMessage);
     }
 
     public async ValueTask SetFileSuccess(string elementId, string fileId, bool isSuccess = true, CancellationToken cancellationToken = default)
@@ -583,7 +579,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("setFileSuccess", linked, elementId, fileId, isSuccess ? _true : _false);
+            await InvokeVoidAsync("setFileSuccess", linked, elementId, fileId, isSuccess);
     }
 
     public async ValueTask SetFileSuccess(string elementId, int fileIndex, bool isSuccess = true, CancellationToken cancellationToken = default)
@@ -591,7 +587,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("setFileSuccess", linked, elementId, fileIndex, isSuccess ? _true : _false);
+            await InvokeVoidAsync("setFileSuccess", linked, elementId, fileIndex, isSuccess);
     }
 
     public async ValueTask SetAllFilesSuccess(string elementId, bool isSuccess = true, CancellationToken cancellationToken = default)
@@ -599,7 +595,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("setAllFilesSuccess", linked, elementId, isSuccess ? _true : _false);
+            await InvokeVoidAsync("setAllFilesSuccess", linked, elementId, isSuccess);
     }
 
     public async ValueTask SetFileSuccessWhenReady(string elementId, string fileId, bool isSuccess = true, CancellationToken cancellationToken = default)
@@ -607,7 +603,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("setFileSuccessWhenReady", linked, elementId, fileId, isSuccess ? _true : _false);
+            await InvokeVoidAsync("setFileSuccessWhenReady", linked, elementId, fileId, isSuccess);
     }
 
     public async ValueTask SetAllFilesSuccessWhenReady(string elementId, bool isSuccess = true, CancellationToken cancellationToken = default)
@@ -615,7 +611,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("setAllFilesSuccessWhenReady", linked, elementId, isSuccess ? _true : _false);
+            await InvokeVoidAsync("setAllFilesSuccessWhenReady", linked, elementId, isSuccess);
     }
 
     public async ValueTask ReportServerProcessProgress(string elementId, string processId, bool isLengthComputable, long loaded, long total,
@@ -624,7 +620,7 @@ public sealed class FilePondInterop : IFilePondInterop
         CancellationToken linked = _cancellationScope.CancellationToken.Link(cancellationToken, out CancellationTokenSource? source);
 
         using (source)
-            await InvokeVoidAsync("reportServerProcessProgress", linked, elementId, processId, isLengthComputable ? _true : _false, loaded, total);
+            await InvokeVoidAsync("reportServerProcessProgress", linked, elementId, processId, isLengthComputable, loaded, total);
     }
 
     public void RegisterServerProcessHandler(string elementId, Func<FilePondServerProcessRequest, CancellationToken, ValueTask<string>> handler,
