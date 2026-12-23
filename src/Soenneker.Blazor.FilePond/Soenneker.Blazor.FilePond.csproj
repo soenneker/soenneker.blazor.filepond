@@ -51,7 +51,7 @@
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1991" />
         <PackageReference Include="Soenneker.Extensions.List" Version="11.0.1030" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.198" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2878" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2879" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.FilePond.Tests" />
